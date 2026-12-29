@@ -12,7 +12,7 @@ export function ConfirmDialog({ isOpen, title, message, onConfirm, onCancel, con
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs animate-in fade-in duration-150">
       <div className="w-full max-w-sm bg-card border border-border rounded-2xl shadow-xl p-6 animate-in zoom-in-95 duration-150 mx-4">
         <h3 className="text-base font-semibold text-foreground mb-2">{title}</h3>
         <p className="text-sm text-muted-foreground mb-6">{message}</p>

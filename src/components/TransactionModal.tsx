@@ -190,7 +190,7 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
   const currentCats = cats[type]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-200">
       <div className="w-full max-w-md bg-card rounded-2xl border border-border shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
 
         {/* Header */}
@@ -201,7 +201,7 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
           </button>
         </div>
 
-        <div className="px-5 flex-1 overflow-y-auto space-y-5 py-5">
+        <div className="px-5 flex-1 overflow-y-auto stack-y-5 py-5">
 
           {/* Type Tabs */}
           <div className="flex bg-muted p-1 rounded-xl">
@@ -209,7 +209,7 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
               <button
                 key={t}
                 className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${
-                  type === t ? 'bg-background text-foreground shadow-sm border border-border' : 'text-muted-foreground hover:text-foreground'
+                  type === t ? 'bg-background text-foreground shadow-xs border border-border' : 'text-muted-foreground hover:text-foreground'
                 }`}
                 onClick={() => { setType(t); setSelectedCatId(''); setEditMode(false); setEditingCat(null) }}
               >
@@ -219,19 +219,19 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
           </div>
 
           {/* Amount */}
-          <div className="space-y-1.5">
+          <div className="stack-y-1.5">
             <label className="text-xs text-muted-foreground font-medium">Tutar (₺)</label>
             <input
               type="number"
               value={amount}
               onChange={e => setAmount(e.target.value)}
               placeholder="0"
-              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground text-lg focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground text-lg focus:outline-hidden focus:ring-2 focus:ring-ring"
             />
           </div>
 
           {/* Categories */}
-          <div className="space-y-2">
+          <div className="stack-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs text-muted-foreground font-medium">Kategori</label>
               <button
@@ -266,12 +266,12 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
                 >
                   {/* Inline Edit Form */}
                   {editMode && editingCat?.id === cat.id ? (
-                    <div className="bg-muted rounded-xl border-2 border-foreground p-2 space-y-1.5">
+                    <div className="bg-muted rounded-xl border-2 border-foreground p-2 stack-y-1.5">
                       <input
                         type="text"
                         value={editEmoji}
                         onChange={e => setEditEmoji(e.target.value)}
-                        className="w-full bg-background border border-border rounded-lg px-2 py-1 text-center text-lg focus:outline-none"
+                        className="w-full bg-background border border-border rounded-lg px-2 py-1 text-center text-lg focus:outline-hidden"
                         placeholder="😀"
                         maxLength={2}
                         autoFocus
@@ -280,7 +280,7 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
                         type="text"
                         value={editLabel}
                         onChange={e => setEditLabel(e.target.value)}
-                        className="w-full bg-background border border-border rounded-lg px-2 py-1 text-[11px] text-foreground focus:outline-none"
+                        className="w-full bg-background border border-border rounded-lg px-2 py-1 text-[11px] text-foreground focus:outline-hidden"
                         placeholder="İsim"
                         onKeyDown={e => { if (e.key === 'Enter') saveEdit(); if (e.key === 'Escape') cancelEdit() }}
                       />
@@ -311,13 +311,13 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
                         <div className="absolute -top-2 -right-1 flex gap-0.5 z-10">
                           <button
                             onClick={e => { e.stopPropagation(); startEdit(cat) }}
-                            className="w-5 h-5 bg-foreground text-background rounded-full flex items-center justify-center shadow"
+                            className="w-5 h-5 bg-foreground text-background rounded-full flex items-center justify-center shadow-sm"
                           >
                             <Pencil className="w-2.5 h-2.5" />
                           </button>
                           <button
                             onClick={e => { e.stopPropagation(); handleDeleteCat(cat.id) }}
-                            className="w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center shadow"
+                            className="w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center shadow-sm"
                           >
                             <X className="w-2.5 h-2.5" />
                           </button>
@@ -344,14 +344,14 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
 
             {/* Add New Form */}
             {showAddNew && !editMode && (
-              <div className="bg-muted rounded-xl border border-border p-3 space-y-2 animate-in fade-in slide-in-from-top-2">
+              <div className="bg-muted rounded-xl border border-border p-3 stack-y-2 animate-in fade-in slide-in-from-top-2">
                 <p className="text-xs font-medium text-foreground">Yeni Kategori</p>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     value={newEmoji}
                     onChange={e => setNewEmoji(e.target.value)}
-                    className="w-14 bg-background border border-border rounded-lg px-2 py-2 text-center text-lg focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-14 bg-background border border-border rounded-lg px-2 py-2 text-center text-lg focus:outline-hidden focus:ring-2 focus:ring-ring"
                     placeholder="😀"
                     maxLength={2}
                   />
@@ -359,7 +359,7 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
                     type="text"
                     value={newLabel}
                     onChange={e => setNewLabel(e.target.value)}
-                    className="flex-1 bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="flex-1 bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
                     placeholder="Kategori adı..."
                     autoFocus
                     onKeyDown={e => { if (e.key === 'Enter') handleAddNew() }}
@@ -374,19 +374,19 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
           </div>
 
           {/* Description */}
-          <div className="space-y-1.5">
+          <div className="stack-y-1.5">
             <label className="text-xs text-muted-foreground font-medium">Açıklama (isteğe bağlı)</label>
             <input
               type="text"
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Ne için?"
-              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
             />
           </div>
 
           {/* Date */}
-          <div className="space-y-1.5">
+          <div className="stack-y-1.5">
             <label className="text-xs text-muted-foreground font-medium">Tarih</label>
             <input
               type="date"
@@ -396,7 +396,7 @@ export function TransactionModal({ onTransactionAdded }: { onTransactionAdded?: 
                 setDate(val)
                 sessionLastSelectedDate = val
               }}
-              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-ring [color-scheme:light] dark:[color-scheme:dark]"
+              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring scheme-light dark:scheme-dark"
             />
           </div>
         </div>

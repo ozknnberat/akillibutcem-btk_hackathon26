@@ -62,7 +62,7 @@ export default function RegisterPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4 animate-in fade-in duration-500">
       <Card className="w-full max-w-md shadow-lg border-primary/20">
-        <CardHeader className="space-y-2 text-center">
+        <CardHeader className="stack-y-2 text-center">
           <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit mb-2">
             <Wallet className="h-8 w-8 text-primary" />
           </div>
@@ -72,9 +72,9 @@ export default function RegisterPage() {
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleRegister}>
-          <CardContent className="space-y-4">
+          <CardContent className="stack-y-4">
             {error && <div className="p-3 bg-destructive/15 text-destructive text-sm rounded-md flex items-start gap-2"><AlertCircle className="w-4 h-4 mt-0.5 shrink-0" /><span>{error}</span></div>}
-            <div className="space-y-2">
+            <div className="stack-y-2">
               <Label htmlFor="username">Kullanıcı Adı</Label>
               <Input 
                 id="username" 
@@ -86,7 +86,7 @@ export default function RegisterPage() {
               />
               <p className="text-[11px] text-muted-foreground">Sadece İngilizce harfler, rakam, '_' ve '.' (3-21 karakter)</p>
             </div>
-            <div className="space-y-2">
+            <div className="stack-y-2">
               <Label htmlFor="password">Şifre</Label>
               <Input 
                 id="password" 
@@ -97,7 +97,7 @@ export default function RegisterPage() {
               />
             </div>
           </CardContent>
-          <CardFooter className="flex flex-col space-y-4">
+          <CardFooter className="flex flex-col stack-y-4">
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Kayıt Olunuyor..." : "Kayıt Ol"}
             </Button>

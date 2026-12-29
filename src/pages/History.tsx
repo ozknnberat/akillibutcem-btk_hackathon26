@@ -94,7 +94,7 @@ export default function History() {
               <DropdownMenu.Separator className="h-px bg-border my-1" />
               
               <DropdownMenu.Item 
-                className="flex items-center justify-between px-2 py-2 text-sm text-foreground rounded-md hover:bg-muted cursor-pointer outline-none"
+                className="flex items-center justify-between px-2 py-2 text-sm text-foreground rounded-md hover:bg-muted cursor-pointer outline-hidden"
                 onClick={() => setFilterType('all')}
               >
                 <span>Tümü</span>
@@ -102,7 +102,7 @@ export default function History() {
               </DropdownMenu.Item>
               
               <DropdownMenu.Item 
-                className="flex items-center justify-between px-2 py-2 text-sm text-foreground rounded-md hover:bg-muted cursor-pointer outline-none"
+                className="flex items-center justify-between px-2 py-2 text-sm text-foreground rounded-md hover:bg-muted cursor-pointer outline-hidden"
                 onClick={() => setFilterType('income')}
               >
                 <span className="text-[#22C55E]">Sadece Gelirler</span>
@@ -110,7 +110,7 @@ export default function History() {
               </DropdownMenu.Item>
               
               <DropdownMenu.Item 
-                className="flex items-center justify-between px-2 py-2 text-sm text-foreground rounded-md hover:bg-muted cursor-pointer outline-none"
+                className="flex items-center justify-between px-2 py-2 text-sm text-foreground rounded-md hover:bg-muted cursor-pointer outline-hidden"
                 onClick={() => setFilterType('expense')}
               >
                 <span className="text-[#EF4444]">Sadece Giderler</span>
@@ -131,7 +131,7 @@ export default function History() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="İşlem veya kategori ara..." 
-          className="w-full bg-muted border border-border rounded-xl py-3 pl-11 pr-4 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          className="w-full bg-muted border border-border rounded-xl py-3 pl-11 pr-4 text-sm text-foreground placeholder-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
         />
       </div>
 

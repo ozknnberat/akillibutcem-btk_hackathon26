@@ -188,7 +188,7 @@ export default function Dashboard() {
   )
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500 pt-4">
+    <div className="stack-y-6 animate-in fade-in duration-500 pt-4">
       {/* Greeting */}
       <div>
         <h2 className="text-xl font-bold text-foreground mb-1">
@@ -198,7 +198,7 @@ export default function Dashboard() {
       </div>
 
       {/* Toplam Bakiye Card */}
-      <div className="bg-background text-foreground border border-border rounded-2xl p-6 shadow-sm relative overflow-hidden">
+      <div className="bg-background text-foreground border border-border rounded-2xl p-6 shadow-xs relative overflow-hidden">
         <div className="absolute top-0 right-0 p-6 opacity-5">
           <Wallet className="w-24 h-24" />
         </div>
@@ -234,7 +234,7 @@ export default function Dashboard() {
           <h3 className="font-semibold text-foreground text-sm">Akıllı Bütçem ile konuşun</h3>
         </div>
         
-        <div className="flex-1 overflow-y-auto space-y-3 pr-1 mb-3" ref={chatContainerRef}>
+        <div className="flex-1 overflow-y-auto stack-y-3 pr-1 mb-3" ref={chatContainerRef}>
           {chatMessages.length === 0 ? (
             <div className="text-muted-foreground text-sm italic">Bağlanıyor...</div>
           ) : (
@@ -266,7 +266,7 @@ export default function Dashboard() {
             onChange={(e) => setChatInput(e.target.value)}
             placeholder="Finansal bir soru sor..." 
             disabled={isTyping || chatMessages.length === 0}
-            className="w-full bg-muted border border-border rounded-xl py-2.5 pl-4 pr-10 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
+            className="w-full bg-muted border border-border rounded-xl py-2.5 pl-4 pr-10 text-sm text-foreground placeholder-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring disabled:opacity-50"
           />
           <button 
             type="submit" 
@@ -312,9 +312,9 @@ export default function Dashboard() {
                 </ResponsiveContainer>
               </div>
               
-              <div className="w-full space-y-3">
+              <div className="w-full stack-y-3">
                 {pieData.map((item) => (
-                  <div key={item.name} className="space-y-1.5">
+                  <div key={item.name} className="stack-y-1.5">
                     <div className="flex justify-between text-sm">
                       <div className="flex items-center space-x-2">
                         <span className="text-base">{CATEGORY_EMOJIS[item.name] || '🏷️'}</span>
@@ -370,9 +370,9 @@ export default function Dashboard() {
                 </ResponsiveContainer>
               </div>
               
-              <div className="w-full space-y-3">
+              <div className="w-full stack-y-3">
                 {incomePieData.map((item) => (
-                  <div key={item.name} className="space-y-1.5">
+                  <div key={item.name} className="stack-y-1.5">
                     <div className="flex justify-between text-sm">
                       <div className="flex items-center space-x-2">
                         <span className="text-base">{CATEGORY_EMOJIS[item.name] || '🏷️'}</span>
@@ -406,7 +406,7 @@ export default function Dashboard() {
           </Link>
         </div>
         
-        <div className="space-y-2">
+        <div className="stack-y-2">
           {sortedTransactions.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground text-sm">
               Henüz işlem yok. İlk işlemini ekle!

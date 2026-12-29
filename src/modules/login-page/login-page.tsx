@@ -58,7 +58,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4 animate-in fade-in duration-500">
       <Card className="w-full max-w-md shadow-lg border-primary/20">
-        <CardHeader className="space-y-2 text-center">
+        <CardHeader className="stack-y-2 text-center">
           <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit mb-2">
             <Wallet className="h-8 w-8 text-primary" />
           </div>
@@ -68,9 +68,9 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleLogin}>
-          <CardContent className="space-y-4">
+          <CardContent className="stack-y-4">
             {error && <div className="p-3 bg-destructive/15 text-destructive text-sm rounded-md">{error}</div>}
-            <div className="space-y-2">
+            <div className="stack-y-2">
               <Label htmlFor="username">Kullanıcı Adı</Label>
               <Input 
                 id="username" 
@@ -81,7 +81,7 @@ export default function LoginPage() {
                 onChange={(e) => setUsername(e.target.value)}
               />
             </div>
-            <div className="space-y-2">
+            <div className="stack-y-2">
               <Label htmlFor="password">Şifre</Label>
               <Input 
                 id="password" 
@@ -92,7 +92,7 @@ export default function LoginPage() {
               />
             </div>
           </CardContent>
-          <CardFooter className="flex flex-col space-y-3">
+          <CardFooter className="flex flex-col stack-y-3">
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Giriş Yapılıyor..." : "Giriş Yap"}
             </Button>
@@ -118,7 +118,7 @@ export default function LoginPage() {
 
       {/* Şifremi Unuttum Modal */}
       {showForgotModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
           <div className="w-full max-w-sm bg-card border border-border rounded-2xl shadow-xl p-6 animate-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -135,7 +135,7 @@ export default function LoginPage() {
               </button>
             </div>
 
-            <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+            <div className="stack-y-3 text-sm text-muted-foreground leading-relaxed">
               <p>
                 Bu uygulama e-posta adresi yerine <span className="font-medium text-foreground">kullanıcı adı</span> ile giriş yapmaktadır.
                 Bu nedenle otomatik şifre sıfırlama bağlantısı gönderilememektedir.

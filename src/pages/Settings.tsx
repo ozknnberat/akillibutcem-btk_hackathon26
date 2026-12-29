@@ -120,7 +120,7 @@ export default function Settings() {
       </div>
 
       {/* 1. Şifreyi Değiştir */}
-      <div className="bg-card border border-border rounded-2xl p-5 mb-4 space-y-3">
+      <div className="bg-card border border-border rounded-2xl p-5 mb-4 stack-y-3">
         <div className="flex items-center gap-2 mb-1">
           <Lock className="w-4 h-4 text-muted-foreground" />
           <span className="text-sm font-semibold text-foreground">Şifreyi Değiştir</span>
@@ -131,14 +131,14 @@ export default function Settings() {
           value={newPassword}
           onChange={e => { setNewPassword(e.target.value); setPasswordStatus('idle'); setPasswordError('') }}
           placeholder="Yeni şifre (min. 6 karakter)"
-          className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
         />
         <input
           type="password"
           value={confirmPassword}
           onChange={e => { setConfirmPassword(e.target.value); setPasswordStatus('idle'); setPasswordError('') }}
           placeholder="Yeni şifreyi tekrar gir"
-          className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
         />
 
         {passwordError && (
@@ -164,7 +164,7 @@ export default function Settings() {
       </div>
 
       {/* 2. Hesabı Sil */}
-      <div className="bg-card border border-border border-red-500/20 rounded-2xl p-5 mb-4 space-y-3">
+      <div className="bg-card border border-border border-red-500/20 rounded-2xl p-5 mb-4 stack-y-3">
         <div className="flex items-center gap-2 mb-2">
           <AlertCircle className="w-4 h-4 text-red-500" />
           <span className="text-sm font-semibold text-red-500">Hesabı Sil</span>
@@ -182,7 +182,7 @@ export default function Settings() {
 
       {/* Confirmation Popup */}
       {pendingAction && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
           <div className="w-full max-w-sm bg-card border border-border rounded-2xl shadow-xl p-6 animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-semibold text-foreground">
@@ -204,7 +204,7 @@ export default function Settings() {
               placeholder="Mevcut şifren"
               autoFocus
               onKeyDown={e => { if (e.key === 'Enter') handleConfirm() }}
-              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring mb-3"
+              className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring mb-3"
             />
 
             {confirmError && (
