@@ -1,7 +1,12 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
 
-const apiKey = import.meta.env.VITE_GEMINI_API_KEY
-const genAI = new GoogleGenerativeAI(apiKey)
+// VITE_ ile başlayan değişkenler derlenen dosyaya açık metin olarak yazılır.
+// Bu yüzden anahtar yalnızca yerel geliştirmede (npm run dev) okunur;
+// yayınlanan siteye hiçbir zaman girmez.
+const apiKey: string = import.meta.env.DEV ? import.meta.env.VITE_GEMINI_API_KEY ?? '' : ''
+const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null
+
+const NO_KEY_MESSAGE = "Yapay zeka danışmanı bu sürümde kapalı. Projeyi kendi bilgisayarında çalıştırıp .env dosyasına kendi Gemini API anahtarını yazarak kullanabilirsin."
 
 const SYSTEM_PROMPT = `Sen "Akıllı Bütçem" uygulamasının finans asistanısın. Görevin yalnızca kullanıcının kişisel bütçe ve harcama verilerini analiz etmek ve finansal tavsiyelerde bulunmaktır.
 
@@ -15,6 +20,7 @@ KURALLARIN:
 
 export async function getBudgetAdvice(transactions: any[], currentBalance: number) {
   if (transactions.length === 0) return "Merhaba, ben Akıllı Bütçem. İlk işlemini ekleyerek başlayabilirsin."
+  if (!genAI) return NO_KEY_MESSAGE
 
   const model = genAI.getGenerativeModel({ 
     model: "gemini-flash-lite-latest",
@@ -33,6 +39,8 @@ export async function getBudgetAdvice(transactions: any[], currentBalance: numbe
 }
 
 export async function chatWithAssistant(message: string, history: {role: string, parts: {text: string}[]}[], transactions: any[], currentBalance: number) {
+  if (!genAI) return NO_KEY_MESSAGE
+
   const contextInstruction = `${SYSTEM_PROMPT}
 
 Kullanıcının mevcut bakiyesi: ${currentBalance} TL.

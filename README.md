@@ -40,12 +40,15 @@ Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyebi
    ```
 
 3. **Çevre Değişkenlerini Ayarlayın:**
-   Proje kök dizininde bir `.env` dosyası oluşturun ve aşağıdaki değişkenleri kendi API anahtarlarınız ile doldurun:
+   Projede hazır bir API anahtarı yoktur, herkes kendi anahtarını kullanır. Proje kök dizininde bir `.env` dosyası oluşturun ve aşağıdaki değişkenleri kendi bilgilerinizle doldurun:
    ```env
    VITE_SUPABASE_URL=Supabase URL'niz
    VITE_SUPABASE_ANON_KEY=API KEY'ınız
    VITE_GEMINI_API_KEY=API KEY'ınız
    ```
+   - **Gemini anahtarı:** [Google AI Studio](https://aistudio.google.com/apikey) üzerinden kendi anahtarınızı oluşturup `VITE_GEMINI_API_KEY` satırına yazın.
+   - `.env` dosyasını GitHub'a yüklemeyin (`.gitignore` içinde zaten hariç tutulur).
+   - Anahtar yalnızca `npm run dev` ile yerelde çalışırken kullanılır, derlenen siteye eklenmez. Bu nedenle canlı demoda yapay zeka danışmanı kapalıdır; anahtarınızı yazmadığınızda da uygulamanın geri kalanı çalışır.
 
 4. **Geliştirme Sunucusunu Başlatın:**
    ```bash
